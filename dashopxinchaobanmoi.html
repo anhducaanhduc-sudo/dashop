@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dashop - Tối Ưu Độ Nhạy Free Fire OB54</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff2a54, #ff6b4a);
+            --gold-gradient: linear-gradient(135deg, #ffe066, #f5b041);
+            --dark-bg: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-bright: #f0f6fc;
+            --success-color: #238636;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(22, 27, 34, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* --- ĐỒNG XU CAO CẤP --- */
+        .coin-balance {
+            background: #21262d;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            color: var(--text-bright);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 15px rgba(245, 176, 65, 0.1);
+        }
+
+        .ancient-coin {
+            width: 28px;
+            height: 28px;
+            background: var(--gold-gradient);
+            border: 2px solid #b7950b;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            box-shadow: 0 0 10px rgba(254, 224, 102, 0.6);
+            animation: spinCoin 4s infinite linear;
+        }
+        
+        .ancient-coin::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--dark-bg);
+            border: 2px solid #b7950b;
+            box-sizing: border-box;
+        }
+
+        @keyframes spinCoin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-nav {
+            background: #21262d;
+            color: var(--text-bright);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 42, 84, 0.3);
+        }
+
+        /* --- CONTAINER & SEARCH --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 25px;
+            padding-right: 60px;
+            border-radius: 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            font-size: 16px;
+            color: var(--text-bright);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #ff2a54;
+            box-shadow: 0 0 15px rgba(255, 42, 84, 0.2);
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b949e;
+            font-size: 18px;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff2a54;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 220px;
+            background: #090d13;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-graphic-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #1f1f1f, #2c3e50);
+            color: #fff;
+            gap: 15px;
+        }
+
+        .product-graphic-fallback i {
+            font-size: 60px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .product-info {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 19px;
+            margin-bottom: 15px;
+            color: var(--text-bright);
+            line-height: 1.4;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f5b041;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-buy {
+            flex: 1;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover { filter: brightness(1.2); }
+
+        .btn-view {
+            background: #21262d;
+            color: var(--text-bright);
+            border: 1px solid var(--border-color);
+            width: 48px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .btn-view:hover { background: #30363d; color: #ff2a54; }
+
+        /* --- COMMENT SYSTEM --- */
+        .comment-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            height: 110px;
+            padding: 15px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-bright);
+            resize: none;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .comment-list {
+            margin-top: 25px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .comment-item {
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .comment-user { font-weight: bold; color: #ff6b4a; font-size: 14px; display: flex; align-items: center; gap: 8px;}
+        .comment-text { margin-top: 6px; color: var(--text-main); font-size: 15px; }
+
+        /* --- AUTH TAB SYSTEM --- */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .auth-tab.active {
+            color: #ff2a54;
+            border-bottom: 2px solid #ff2a54;
+        }
+
+        /* --- FOOTER & TERMS --- */
+        footer {
+            background: #161b22;
+            color: #8b949e;
+            padding: 40px 20px;
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--text-bright);
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col p, .footer-col ul {
+            font-size: 14px;
+            line-height: 1.6;
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: #8b949e;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ff2a54;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* --- MODAL DESIGN --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0; pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: scale(0.85);
+            transition: 0.3s ease;
+            color: var(--text-bright);
+        }
+
+        .modal-overlay.active .modal-box { transform: scale(1); }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 26px; cursor: pointer; color: #8b949e;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px;}
+        .form-group input {
+            width: 100%; padding: 12px 18px; background: var(--dark-bg); border: 1px solid var(--border-color); border-radius: 8px; outline: none; color: white;
+        }
+        .form-group input:focus { border-color: #ff2a54; }
+        
+        .btn-submit {
+            width: 100%; background: var(--primary-gradient); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s;
+        }
+        .btn-submit:hover { filter: brightness(1.2); }
+
+        /* --- TASKS --- */
+        .task-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 0; border-bottom: 1px solid var(--border-color);
+        }
+        .task-info-text h4 { font-size: 15px; color: var(--text-bright); }
+        .task-info-text p { font-size: 13px; color: #f5b041; font-weight: bold; margin-top: 4px; display: flex; align-items: center; gap: 4px;}
+        .btn-do {
+            background: #21262d; color: white; border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; transition: 0.3s;
+        }
+        .btn-do:hover { background: #ff2a54; border-color: transparent; }
+        .task-done-icon { color: #238636; font-size: 22px; }
+
+        /* --- SLIDER MULTI IMAGES --- */
+        .slider-container {
+            position: relative; height: 240px; background: #090d13; border-radius: 12px; overflow: hidden; margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .slider-img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .slider-img.active { display: block; }
+        .slider-nav {
+            position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 10px; pointer-events: none;
+        }
+        .slider-btn {
+            background: rgba(0,0,0,0.7); color: white; border: 1px solid var(--border-color); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; pointer-events: auto; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- REWARD POPUP --- */
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            70% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        .coin-alert-box { text-align: center; background: #161b22; border-radius: 20px; padding: 40px; }
+        .big-coin {
+            width: 90px; height: 90px;
+            background: var(--gold-gradient);
+            border: 4px solid #b7950b; border-radius: 50%; margin: 0 auto 20px;
+            position: relative; box-shadow: 0 0 25px rgba(245, 176, 65, 0.6);
+            animation: popIn 0.5s ease-out forwards;
+        }
+        .big-coin::before {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 24px; height: 24px; background: #161b22; border: 3px solid #b7950b;
+        }
+        .reward-amount { font-size: 32px; color: #f5b041; font-weight: 900; margin-top: 15px; }
+
+        /* --- BIÊN LAI THÀNH CÔNG HÌNH CHỮ NHẬT --- */
+        .bill-success-box {
+            text-align: center;
+            border: 2px solid var(--success-color);
+            background: rgba(35, 134, 54, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        .ad-timer { font-size: 24px; font-weight: bold; text-align: center; margin: 20px 0; color: #ff2a54; }
+
+        /* --- CHỐNG TRÀN CHỮ CHO CÁC LINK TÊN FILE --- */
+        .responsive-file-link {
+            display: flex !important;
+            align-items: center;
+            gap: 12px;
+            background: rgba(35,134,54,0.15);
+            color: #58a6ff;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            word-break: break-word;       
+            overflow-wrap: anywhere;      
+            white-space: normal;          
+        }
+        .responsive-file-link i {
+            flex-shrink: 0; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <span class="logo-text">dashop</span>
+        </div>
+        <div class="nav-right">
+            <div class="coin-balance">
+                <span class="ancient-coin"></span>
+                <span id="user-coins">0</span> Xu
+            </div>
+            <button class="btn-nav" onclick="openModal('modal-tasks')"><i class="fa-solid fa-list-check"></i> Nhiệm vụ</button>
+            <button class="btn-nav" id="btn-auth" onclick="openModal('modal-auth')"><i class="fa-solid fa-user"></i> Tài khoản</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Tìm kiếm file cấu hình hỗ trợ kéo tâm..." oninput="filterProducts()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <main class="products-grid" id="products-container">
+            <div class="product-card" data-title="độ nhạy chuẩn cho các dòng máy ob54">
+                <div class="product-img-wrapper">
+                    <div class="product-graphic-fallback">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        <span style="font-weight: bold; font-size:14px;">[ ĐỘ NHẠY SIGHT CẤU HÌNH OB54 ]</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Độ nhạy chuẩn cho các dòng máy OB54</h3>
+                    <div class="product-price"><span class="ancient-coin"></span> 10.000 Xu</div>
+                    <div class="card-actions">
+                        <button class="btn-buy" onclick="triggerCheckout(1)">Mua ngay</button>
+                        <button class="btn-view" onclick="openQuickView(1)"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-title="file hổ trợ kéo tâm full đỏ cho các dòng máy">
+                <div class="product-img-wrapper">
+                    <div class="product-graphic-fallback">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <span style="font-weight: bold; font-size:14px;">[ FILE COATING FULL RED TARGET ]</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">File hỗ trợ kéo tâm FULL ĐỎ cho các dòng máy</h3>
+                    <div class="product-price"><span class="ancient-coin"></span> 15.000 Xu</div>
+                    <div class="card-actions">
+                        <button class="btn-buy" onclick="triggerCheckout(2)">Mua ngay</button>
+                        <button class="btn-view" onclick="openQuickView(2)"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="comment-section">
+            <h3 style="color:var(--text-bright); margin-bottom: 15px;"><i class="fa-solid fa-comments"></i> Thảo Luận Toàn Cầu (Thời gian thực)</h3>
+            <div class="comment-form">
+                <textarea id="comment-textarea" placeholder="Chia sẻ cảm nhận của bạn sau khi cài đặt độ nhạy và cấu hình kéo tâm..."></textarea>
+                <button class="btn-submit" style="width:auto; padding: 12px 30px;" onclick="addComment()">Đăng cảm nhận</button>
+            </div>
+            <div class="comment-list" id="comments-box"></div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Về dashop</h4>
+                <p>Chuyên cung cấp các giải pháp tối ưu hệ thống, cấu hình DPI, độ nhạy game và các tệp tinh chỉnh phần cứng tối tân dành cho game thủ Mobile.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ trợ Kỹ thuật</h4>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle-question"></i> Hướng dẫn cài đặt File</a></li>
+                    <li><a href="#"><i class="fa-solid fa-bug"></i> Báo cáo lỗi cấu hình</a></li>
+                    <li><a href="https://www.tiktok.com/@ngvanducanh22" target="_blank"><i class="fa-brands fa-tiktok"></i> Kênh TikTok Kênh Chính Thức</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Điều khoản Sử dụng</h4>
+                <p style="font-size: 12px; color: #8b949e; line-height: 1.5;">
+                    1. Số xu cấp phát hàng ngày chỉ áp dụng quy đổi tệp tài nguyên số tại trang web.<br>
+                    2. Các file hỗ trợ mục đích tối ưu phần cứng, không can thiệp mã độc.<br>
+                    3. Người dùng cần tuân thủ thực hiện đầy đủ các nhiệm vụ để duy trì lượng xu ổn định.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>dashop Gaming Center</strong>. Bảo lưu mọi quyền hành pháp và vận hành sản phẩm số.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modal-auth">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('modal-auth')">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Đăng Nhập</button>
+                <button class="auth-tab" id="tab-register-btn" onclick="switchAuthTab('register')">Đăng Ký Tài Khoản</button>
+            </div>
+
+            <div id="view-login">
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" id="login-username" placeholder="Nhập tên tài khoản...">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="login-pass" placeholder="••••••••">
+                </div>
+                <button class="btn-submit" onclick="executeLogin()">Đăng Nhập Ngay</button>
+            </div>
+
+            <div id="view-register" style="display:none;">
+                <div id="reg-step-initial">
+                    <div class="form-group">
+                        <label>Họ và tên thật</label>
+                        <input type="text" id="auth-name" placeholder="Nhập họ và tên...">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="auth-email" placeholder="example@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu mới</label>
+                        <input type="password" id="auth-pass" placeholder="••••••••">
+                    </div>
+                    <button class="btn-submit" onclick="submitAuthRegister()">Đăng Ký</button>
+                </div>
+
+                <div id="reg-step-otp" style="display:none;">
+                    <p style="font-size:14px; margin-bottom:15px; color:#aaa; text-align:center;">Một mã xác thực kích hoạt đã gửi về email của bạn.</p>
+                    <div class="form-group">
+                        <label>Mã xác minh</label>
+                        <input type="text" id="otp-input" placeholder="Nhập mã kích hoạt...">
+                    </div>
+                    <button class="btn-submit" onclick="verifyOTP()" style="margin-bottom:12px;">Kích Hoạt Nhận 10.000 Xu</button>
+                    <p style="text-align:center;"><a href="#" style="color:#ff2a54; font-size:13px;" onclick="showAlternativeVerification()">Tôi không nhận được mã</a></p>
+                </div>
+
+                <div id="reg-step-alt" style="display:none;">
+                    <h4 style="margin-bottom:12px;">Cấp lại mã bỏ qua xác thực mail</h4>
+                    <div class="form-group">
+                        <label>Nhập lại chính xác Họ và Tên thật</label>
+                        <input type="text" id="alt-name-input" placeholder="Họ tên phải khớp hoàn toàn...">
+                    </div>
+                    <button class="btn-submit" id="btn-get-alt-code" onclick="startAltCountdown()">Lấy mã</button>
+                    <div id="alt-countdown-box" class="ad-timer" style="display:none;">15s</div>
+                    
+                    <div id="alt-success-code-box" style="display:none; margin-top:15px; background:rgba(245,176,65,0.1); padding:15px; border:1px solid #f5b041; border-radius:8px;">
+                        <p style="text-align:center; margin-bottom:10px;">Mã xác minh của bạn: <strong style="color:#f5b041; font-size:18px;">8386110</strong>
+                            <button onclick="navigator.clipboard.writeText('8386110'); alert('Đã sao chép mã!')" style="margin-left:10px; padding:4px 8px; background:#f5b041; border:none; border-radius:4px; font-weight:bold; cursor:pointer; color:#000;">Sao chép</button>
+                        </p>
+                        <div class="form-group" style="margin-top:15px;">
+                            <label style="color:#fff;">Nhập mã kích hoạt vào đây</label>
+                            <input type="text" id="alt-otp-input" placeholder="Điền mã kích hoạt vừa lấy...">
+                        </div>
+                        <button class="btn-submit" onclick="verifyAltOTP()" style="background:var(--success-color);">Kích Hoạt Ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-tasks">
+        <div class="modal-box" style="max-width:550px;">
+            <span class="close-modal" onclick="closeModal('modal-tasks')">&times;</span>
+            <h3 style="margin-bottom:20px; border-bottom:1px solid var(--border-color); padding-bottom:10px;"><i class="fa-solid fa-gift"></i> Nhiệm vụ tích Xu hàng ngày</h3>
+            
+            <div id="task-list-container">
+                <div class="task-item" id="task-1">
+                    <div class="task-info-text">
+                        <h4>1. Follow kênh TikTok của dashop</h4>
+                        <p><span class="ancient-coin"></span> +45.000 Xu</p>
+                    </div>
+                    <div class="task-action-status"></div>
+                </div>
+                <div class="task-item" id="task-2">
+                    <div class="task-info-text">
+                        <h4>2. Tim 2 video bất kỳ trên TikTok dashop</h4>
+                        <p><span class="ancient-coin"></span> +15.000 Xu</p>
+                    </div>
+                    <div class="task-action-status"></div>
+                </div>
+                <div class="task-item" id="task-3">
+                    <div class="task-info-text">
+                        <h4>3. Chia sẻ 1 video bất kỳ từ dashop</h4>
+                        <p><span class="ancient-coin"></span> +20.000 Xu</p>
+                    </div>
+                    <div class="task-action-status"></div>
+                </div>
+                <div class="task-item" id="task-4">
+                    <div class="task-info-text">
+                        <h4>4. Đăng lại 1 video bất kỳ từ dashop</h4>
+                        <p><span class="ancient-coin"></span> +10.000 Xu</p>
+                    </div>
+                    <div class="task-action-status"></div>
+                </div>
+                <div class="task-item" id="task-5">
+                    <div class="task-info-text">
+                        <h4>5. Comment vào 1 video bất kỳ của dashop</h4>
+                        <p><span class="ancient-coin"></span> +15.000 Xu</p>
+                    </div>
+                    <div class="task-action-status"></div>
+                </div>
+            </div>
+            <button class="btn-submit" style="margin-top:20px; background: linear-gradient(135deg, #8e44ad, #c39bd3);" onclick="watchAdCompleteAll()">Xem Quảng Cáo Nhận Xu Tất Cả (30s)</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-ad">
+        <div class="modal-box" style="background:#000; text-align:center;">
+            <h3>DASHOP SPONSOR ADVERTISING</h3>
+            <p style="color:#666; font-size:13px; margin-top:5px;">Hệ thống đang xác thực lưu lượng truy cập</p>
+            <div style="margin:40px auto; width:90px; height:90px; border:4px dashed #ff2a54; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                <i class="fa-solid fa-play" style="font-size:36px; color:#ff2a54; margin-left:8px;"></i>
+            </div>
+            <div class="ad-timer" id="ad-countdown">30s</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-product-detail">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('modal-product-detail')">&times;</span>
+            <div class="slider-container" id="slider-box"></div>
+            <h3 id="detail-title" style="margin-bottom:10px; color:var(--text-bright);"></h3>
+            <div class="product-price" id="detail-price"></div>
+            <button class="btn-submit" id="btn-detail-checkout-trigger">Tiến Hành Mua Giao Dịch</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-confirm">
+        <div class="modal-box" style="max-width:420px; text-align:center;">
+            <h3 style="margin-bottom:15px; color:var(--text-bright);">Xác nhận thanh toán</h3>
+            <p style="font-size:15px; color:#8b949e; margin-bottom:25px;" id="confirm-text-content"></p>
+            <div style="display:flex; gap:15px;">
+                <button class="btn-submit" style="background:#30363d;" onclick="closeModal('modal-confirm')">Hủy</button>
+                <button class="btn-submit" style="background:var(--success-color);" onclick="processPayment()">Xác Nhận Đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-device-input">
+        <div class="modal-box" style="max-width:420px;">
+            <span class="close-modal" onclick="closeModal('modal-device-input')">&times;</span>
+            <h3 style="margin-bottom:15px; color:var(--text-bright); text-align:center;"><i class="fa-solid fa-mobile-screen-button"></i> Tối ưu tệp cấu hình thiết bị</h3>
+            <div class="form-group">
+                <label>Nhập tên điện thoại đang dùng (Ví dụ: ROG Phone 6, iPhone 11 Pro...)</label>
+                <input type="text" id="device-model-input" placeholder="Điền chính xác tên máy...">
+            </div>
+            <button class="btn-submit" onclick="generateDeviceFiles()">Lọc và Khởi Tạo File Phù Hợp</button>
+            
+            <div id="device-files-result" style="margin-top:20px; display:none;">
+                <p style="font-weight:bold; margin-bottom:10px; font-size:14px; color:#ffe066;">Đã tìm thấy tệp khớp cấu hình cấu trúc máy:</p>
+                <div id="file-link-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-reward-alert">
+        <div class="modal-box coin-alert-box" style="max-width:360px;">
+            <div class="big-coin"></div>
+            <h3 style="color:var(--text-bright)">ĐÃ NHẬN THƯỞNG</h3>
+            <div class="reward-amount" id="reward-display-value">+0 Xu</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-success-tick">
+        <div class="modal-box" style="max-width:450px;">
+            <span class="close-modal" onclick="closeModal('modal-success-tick')">&times;</span>
+            <div class="bill-success-box">
+                <i class="fa-solid fa-circle-check" style="font-size: 48px; color: #238636; margin-bottom: 12px;"></i>
+                <h3 style="color: #fff; margin-bottom: 8px;">Giao Dịch Thành Công!</h3>
+                <p style="color: #8b949e; font-size: 14px;" id="bill-item-name"></p>
+                <p style="color: #f5b041; font-weight: bold; margin-top: 5px;" id="bill-item-cost"></p>
+                <p style="font-size:12px; color:#6a737d; margin-top:10px;">Hệ thống đang chuyển hướng bạn tới tệp cấu hình tài nguyên...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CẤU HÌNH FIREBASE CỦA BẠN VÀO ĐÂY ---
+        const firebaseConfig = {
+            apiKey: "MÃ_API_CỦA_BẠN",
+            authDomain: "PROJECT_CỦA_BẠN.firebaseapp.com",
+            databaseURL: "https://PROJECT_CỦA_BẠN-default-rtdb.firebaseio.com",
+            projectId: "PROJECT_CỦA_BẠN",
+            storageBucket: "PROJECT_CỦA_BẠN.appspot.com",
+            messagingSenderId: "ID_CỦA_BẠN",
+            appId: "APP_ID_CỦA_BẠN"
+        };
+        
+        let isFirebaseActive = false;
+        let database = null;
+
+        try {
+            if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "MÃ_API_CỦA_BẠN") {
+                firebase.initializeApp(firebaseConfig);
+                database = firebase.database();
+                isFirebaseActive = true;
+                console.log("Firebase Connected Successfully.");
+            }
+        } catch (e) {
+            console.error("Firebase init fallback active.", e);
+        }
+
+        let appState = {
+            coins: 20000,
+            isLoggedIn: false,
+            username: "Khách",
+            completedTasks: [],
+            lastTaskDate: ""
+        };
+
+        // ĐÃ SỬA: Cập nhật liên kết chuyển hướng chuẩn theo yêu cầu của bạn cho Sản phẩm 1
+        const PRODUCT_DATA = {
+            1: {
+                title: "Độ nhạy chuẩn cho các dòng máy OB54",
+                price: 10000,
+                link: "https://dinhgiassd-lang.github.io/donhaydashop/", 
+                images: [
+                    "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",
+                    "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"
+                ]
+            },
+            2: {
+                title: "File hỗ trợ kéo tâm FULL ĐỎ cho các dòng máy",
+                price: 15000,
+                driveLink: "https://drive.google.com/drive/folders/1CdMs-WYswPOG4YJUQ1fW1nk_BiAj-SKV",
+                images: [
+                    "https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?w=600",
+                    "https://images.unsplash.com/photo-1614680376593-902f74fa0d41?w=600"
+                ]
+            }
+        };
+
+        let activeSliderIndex = 0;
+        let selectedProductToBuy = null;
+
+        // Bình luận mặc định hiển thị
+        let localCommentsList = [
+            { user: "Kéo Tâm Sát Thủ", text: "Cấu hình DPI mượt lắm các ông ơi, bắn phát nào cũng full đỏ!" },
+            { user: "Gaming_Pro99", text: "Độ nhạy chuẩn OB54 kéo tâm cực kỳ dính, đáng để cày xu đổi nha anh em." }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('dashop_premium_state')) {
+                const saved = JSON.parse(localStorage.getItem('dashop_premium_state'));
+                appState.coins = saved.coins;
+                appState.isLoggedIn = saved.isLoggedIn;
+                appState.username = saved.username;
+                appState.completedTasks = saved.completedTasks || [];
+                appState.lastTaskDate = saved.lastTaskDate || "";
+            }
+
+            const todayStr = new Date().toDateString(); 
+            if (appState.lastTaskDate !== todayStr) {
+                appState.completedTasks = []; 
+                appState.lastTaskDate = todayStr;
+                saveState();
+            }
+
+            updateCoinDisplay();
+            renderTaskStatusUI();
+            
+            if (appState.isLoggedIn) {
+                document.getElementById('btn-auth').innerHTML = `<i class="fa-solid fa-user-check"></i> ${appState.username}`;
+            }
+
+            // Đồng bộ thời gian thực từ server Firebase
+            if (isFirebaseActive && database) {
+                database.ref('global_comments').on('value', (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        // Sắp xếp đưa bình luận mới nhất lên đầu danh sách
+                        localCommentsList = Object.values(data).reverse();
+                    }
+                    renderCommentsUI();
+                }, (error) => {
+                    console.log("Quyền truy cập Realtime Database bị giới hạn.", error);
+                    renderCommentsUI();
+                });
+            } else {
+                renderCommentsUI();
+            }
+        });
+
+        function renderCommentsUI() {
+            const container = document.getElementById('comments-box');
+            container.innerHTML = '';
+            localCommentsList.forEach(cmt => {
+                container.innerHTML += `
+                    <div class="comment-item">
+                        <div class="comment-user"><i class="fa-solid fa-circle-user"></i> ${cmt.user}</div>
+                        <div class="comment-text">${cmt.text}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveState() {
+            localStorage.setItem('dashop_premium_state', JSON.stringify(appState));
+        }
+
+        function updateCoinDisplay() {
+            document.getElementById('user-coins').innerText = appState.coins.toLocaleString();
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function triggerCoinRewardPopup(amount) {
+            appState.coins += amount;
+            updateCoinDisplay();
+            saveState();
+            document.getElementById('reward-display-value').innerText = `+${amount.toLocaleString()} Xu`;
+            openModal('modal-reward-alert');
+            setTimeout(() => { closeModal('modal-reward-alert'); }, 2200);
+        }
+
+        function switchAuthTab(type) {
+            const loginBtn = document.getElementById('tab-login-btn');
+            const regBtn = document.getElementById('tab-register-btn');
+            const viewLogin = document.getElementById('view-login');
+            const viewRegister = document.getElementById('view-register');
+
+            if (type === 'login') {
+                loginBtn.classList.add('active');
+                regBtn.classList.remove('active');
+                viewLogin.style.display = 'block';
+                viewRegister.style.display = 'none';
+            } else {
+                regBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                viewRegister.style.display = 'block';
+                viewLogin.style.display = 'none';
+            }
+        }
+
+        function executeLogin() {
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+
+            if (!user || !pass) {
+                alert("Vui lòng nhập tên đăng nhập và mật khẩu!");
+                return;
+            }
+
+            appState.isLoggedIn = true;
+            appState.username = user;
+            document.getElementById('btn-auth').innerHTML = `<i class="fa-solid fa-user-check"></i> ${appState.username}`;
+            saveState();
+            closeModal('modal-auth');
+            alert(`Chào mừng bạn quay trở lại, ${user}!`);
+        }
+
+        function submitAuthRegister() {
+            const name = document.getElementById('auth-name').value.trim();
+            const email = document.getElementById('auth-email').value.trim();
+            const pass = document.getElementById('auth-pass').value.trim();
+
+            if (!name || !email || !pass) {
+                alert("Vui lòng nhập đầy đủ thông tin để tiến hành tạo tài khoản!");
+                return;
+            }
+
+            document.getElementById('reg-step-initial').style.display = 'none';
+            document.getElementById('reg-step-otp').style.display = 'block';
+        }
+
+        function verifyOTP() {
+            const otp = document.getElementById('otp-input').value.trim();
+            if (otp === "8386110") {
+                completeRegistrationFlow();
+            } else {
+                alert("Mã kích hoạt không chính xác!");
+            }
+        }
+
+        function verifyAltOTP() {
+            const otp = document.getElementById('alt-otp-input').value.trim();
+            if (otp === "8386110") {
+                completeRegistrationFlow();
+            } else {
+                alert("Mã kích hoạt điền vào chưa đúng!");
+            }
+        }
+
+        function showAlternativeVerification() {
+            document.getElementById('reg-step-otp').style.display = 'none';
+            document.getElementById('reg-step-alt').style.display = 'block';
+        }
+
+        function startAltCountdown() {
+            const altName = document.getElementById('alt-name-input').value.trim();
+            const correctName = document.getElementById('auth-name').value.trim();
+
+            if (!altName || altName !== correctName) {
+                alert("Họ tên thật không trùng khớp với hồ sơ đăng ký!");
+                return;
+            }
+
+            let time = 15;
+            const btn = document.getElementById('btn-get-alt-code');
+            const box = document.getElementById('alt-countdown-box');
+            
+            btn.style.display = 'none';
+            box.style.display = 'block';
+            box.innerText = time + "s";
+
+            const timer = setInterval(() => {
+                time--;
+                box.innerText = time + "s";
+                if (time <= 0) {
+                    clearInterval(timer);
+                    box.style.display = 'none';
+                    document.getElementById('alt-success-code-box').style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        function completeRegistrationFlow() {
+            appState.isLoggedIn = true;
+            appState.username = document.getElementById('auth-name').value.trim();
+            document.getElementById('btn-auth').innerHTML = `<i class="fa-solid fa-user-check"></i> ${appState.username}`;
+            closeModal('modal-auth');
+
+            setTimeout(() => {
+                document.getElementById('reg-step-initial').style.display = 'block';
+                document.getElementById('reg-step-otp').style.display = 'none';
+                document.getElementById('reg-step-alt').style.display = 'none';
+                document.getElementById('alt-success-code-box').style.display = 'none';
+                document.getElementById('btn-get-alt-code').style.display = 'block';
+                document.getElementById('alt-otp-input').value = ''; 
+                
+                triggerCoinRewardPopup(10000);
+            }, 500);
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                card.style.display = title.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function renderTaskStatusUI() {
+            for (let i = 1; i <= 5; i++) {
+                const holder = document.querySelector(`#task-${i} .task-action-status`);
+                if (appState.completedTasks.includes(i)) {
+                    holder.innerHTML = `<span class="task-done-icon"><i class="fa-solid fa-circle-check"></i></span>`;
+                } else {
+                    holder.innerHTML = `<button class="btn-do" onclick="executeTask(${i}, 'https://www.tiktok.com/@ngvanducanh22')">Làm ngay</button>`;
+                }
+            }
+        }
+
+        function executeTask(id, url) {
+            window.open(url, '_blank');
+            if (!appState.completedTasks.includes(id)) {
+                appState.completedTasks.push(id);
+                appState.lastTaskDate = new Date().toDateString(); 
+                renderTaskStatusUI();
+                const rewards = { 1: 45000, 2: 15000, 3: 20000, 4: 10000, 5: 15000 };
+                triggerCoinRewardPopup(rewards[id]);
+            }
+        }
+
+        function watchAdCompleteAll() {
+            closeModal('modal-tasks');
+            openModal('modal-ad');
+            let counter = 30;
+            const text = document.getElementById('ad-countdown');
+            text.innerText = counter + "s";
+
+            const interval = setInterval(() => {
+                counter--;
+                text.innerText = counter + "s";
+                if (counter <= 0) {
+                    clearInterval(interval);
+                    closeModal('modal-ad');
+                    let totalAdd = 0;
+                    const rewards = { 1: 45000, 2: 15000, 3: 20000, 4: 10000, 5: 15000 };
+                    for (let i = 1; i <= 5; i++) {
+                        if (!appState.completedTasks.includes(i)) {
+                            appState.completedTasks.push(i);
+                            totalAdd += rewards[i];
+                        }
+                    }
+                    appState.lastTaskDate = new Date().toDateString(); 
+                    renderTaskStatusUI();
+                    if (totalAdd > 0) triggerCoinRewardPopup(totalAdd);
+                }
+            }, 1000);
+        }
+
+        function openQuickView(id) {
+            const item = PRODUCT_DATA[id];
+            document.getElementById('detail-title').innerText = item.title;
+            document.getElementById('detail-price').innerHTML = `<span class="ancient-coin"></span> ${item.price.toLocaleString()} Xu`;
+            
+            const box = document.getElementById('slider-box');
+            let sliderContent = '';
+            item.images.forEach((img, index) => {
+                sliderContent += `<img src="${img}" class="slider-img ${index === 0 ? 'active' : ''}" alt="preview">`;
+            });
+            sliderContent += `
+                <div class="slider-nav">
+                    <button class="slider-btn" onclick="changeSlide(-1)"><i class="fa-solid fa-angle-left"></i></button>
+                    <button class="slider-btn" onclick="changeSlide(1)"><i class="fa-solid fa-angle-right"></i></button>
+                </div>
+            `;
+            box.innerHTML = sliderContent;
+            activeSliderIndex = 0;
+
+            document.getElementById('btn-detail-checkout-trigger').onclick = () => {
+                closeModal('modal-product-detail');
+                triggerCheckout(id);
+            };
+            openModal('modal-product-detail');
+        }
+
+        function changeSlide(dir) {
+            const imgs = document.querySelectorAll('.slider-img');
+            imgs[activeSliderIndex].classList.remove('active');
+            activeSliderIndex += dir;
+            if (activeSliderIndex >= imgs.length) activeSliderIndex = 0;
+            if (activeSliderIndex < 0) activeSliderIndex = imgs.length - 1;
+            imgs[activeSliderIndex].classList.add('active');
+        }
+
+        function triggerCheckout(id) {
+            selectedProductToBuy = id;
+            document.getElementById('confirm-text-content').innerText = `Xác nhận thanh toán sản phẩm [ ${PRODUCT_DATA[id].title} ]`;
+            openModal('modal-confirm');
+        }
+
+        function processPayment() {
+            closeModal('modal-confirm');
+            const target = PRODUCT_DATA[selectedProductToBuy];
+            
+            if (appState.coins < target.price) {
+                alert("Bạn không đủ xu để tải file này! Hãy hoàn thành thêm nhiệm vụ.");
+                return;
+            }
+
+            appState.coins -= target.price;
+            updateCoinDisplay();
+            saveState();
+
+            document.getElementById('bill-item-name').innerText = `Sản phẩm: ${target.title}`;
+            document.getElementById('bill-item-cost').innerText = `Đã thanh toán: -${target.price.toLocaleString()} Xu`;
+
+            openModal('modal-success-tick');
+            setTimeout(() => {
+                closeModal('modal-success-tick');
+                if (selectedProductToBuy === 1) {
+                    window.location.href = target.link;
+                } else {
+                    openModal('modal-device-input');
+                }
+            }, 3000); 
+        }
+
+        function generateDeviceFiles() {
+            const name = document.getElementById('device-model-input').value.trim();
+            if (!name) { return alert("Vui lòng cung cấp chính xác tên dòng máy!"); }
+
+            document.getElementById('device-files-result').style.display = 'block';
+            document.getElementById('file-link-output').innerHTML = `
+                <a href="${PRODUCT_DATA[2].driveLink}" target="_blank" class="responsive-file-link">
+                    <i class="fa-solid fa-file-shield" style="color:#238636; font-size:22px;"></i>
+                    Cấu_Hình_Kéo_Tâm_Full_Đỏ_Dành_Riêng_[${name.toUpperCase()}].zip
+                </a>
+            `;
+        }
+
+        // ĐÃ SỬA LỖI ĐỒNG BỘ: Đăng bình luận trực tiếp lên cây dữ liệu real-time
+        function addComment() {
+            const text = document.getElementById('comment-textarea').value.trim();
+            if (!text) return alert("Vui lòng nhập nội dung bình luận!");
+
+            const currentAuthor = appState.isLoggedIn ? appState.username : "Khách ẩn danh";
+            const newComment = {
+                user: currentAuthor,
+                text: text
+            };
+
+            if (isFirebaseActive && database) {
+                // Đẩy trực tiếp lên Firebase công khai toàn cầu
+                database.ref('global_comments').push({
+                    user: newComment.user,
+                    text: newComment.text
+                }).then(() => {
+                    document.getElementById('comment-textarea').value = '';
+                }).catch((error) => {
+                    // Cứu cánh nếu Firebase bị phân quyền chặn viết
+                    console.warn("Firebase writing failed. Using local sync fallback.", error);
+                    localCommentsList.unshift(newComment);
+                    renderCommentsUI();
+                    document.getElementById('comment-textarea').value = '';
+                });
+            } else {
+                // Chế độ mô phỏng offline
+                localCommentsList.unshift(newComment);
+                renderCommentsUI();
+                document.getElementById('comment-textarea').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
